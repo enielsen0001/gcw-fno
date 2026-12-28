@@ -1,20 +1,21 @@
 export const homeContent = {
     hero: {
         heading: {
-            ln1: "Advanced Web Development.",
-            ln2: "Complex Applications & UI Engineering.",
+            ln1: "Hi, I'm Erika.",
+            ln2: "I build what people need.",
         },
         subheading:
-            "Turning product ideas into fast, accessible, and maintainable web applications.",
-        cta: "Explore the Work",
+            "I'm a front-end developer with more than a decade of experience. From quick scripts to full web apps, I love making things work. This is where I share my work, side projects, and curiosities.",
+        cta: "See What I've Built",
         ctaLink: "/work",
+        secondaryCta: "Get in Touch",
+        secondaryCtaLink: "/contact",
     },
     portfolio: {
         sectionId: "work",
-        title: "Front-end and full-stack solutions built for the real world.",
+        title: "Real problems, working answers.",
         description: [
-            "I like building bridges between complex code, smart UI design, and practical utility. My work spans full-stack app modernizations, design systems, interactive data dashboards, and custom internal tools.",
-            "Take a look at the projects below to see how I tackle everything from ground-up builds to structural rescues."
+            "Updated apps, design systems, dashboards, and handy tools. Some started from a blank page, and others needed a rescue."
         ],
         viewAllText: "View All Work",
         ctaLink: "/work",
@@ -23,9 +24,9 @@ export const homeContent = {
 
 export const caseStudiesContent = {
     header: {
-        title: "Work & Problem Solving",
+        title: "Things I've Built",
         description:
-            "A collection of projects showing how I handle tricky software challenges—whether that means untangling legacy codebases or building clean, maintainable tools from scratch.",
+            "A collection of projects and the problems behind them, from cleaning up old code to building new tools from scratch.",
     },
     filter: {
         allLabel: "All Projects",
@@ -42,94 +43,95 @@ export const caseStudyDetailsContent = {
             label: "The Problem",
         },
         approach: {
-            label: "Finding the Path",
+            label: "Figuring It Out",
         },
         decisions: {
-            title: "Pivotal Choices",
+            title: "Big Decisions",
         },
         execution: {
             title: "The Build",
         },
         outcomes: {
-            label: "The Results",
+            label: "How It Turned Out",
         },
     },
     sidebar: {
-        contextLabel: "The Setting",
+        contextLabel: "The Background",
         architectureLabel: "The Tech",
-        artifactsLabel: "Project Assets",
+        artifactsLabel: "Project Files",
     },
     footerDefaults: {
-        title: "Got a similar problem to solve?",
+        title: "Working on something like this?",
         description:
-            "Every project comes with its own quirks and hurdles. If any part of this sounds like what you're dealing with, I'd love to hear what you're working on.",
-        buttonText: "Start a Conversation",
+            "Every project has its own quirks. If this one sounds familiar, I'd love to hear what you're working on.",
+        buttonText: "Say Hello",
     },
 };
 
 export const aboutContent = {
     header: {
-        title: "Web Application <br>& Interface Engineering",
-        subtitle: "I build clean, reliable digital products by looking at the whole application, not just the surface. Backed by solid UI expertise and practical full-stack fundamentals, I comfortably navigate back-end APIs, custom data flows, and legacy code to turn messy challenges into maintainable tools."
+        title: "Front-End Developer <br>& Curious Tech Person",
+        subtitle: "I've been doing this for more than a decade, mostly as a front-end developer with some solid back-end chops. Everything else is the cream on top. A quick tool in Google Workspace? I can do that. A script for your desktop? Cool, that too. I use Google Workspace the most, but I'm not scared to write an add-on, plugin, or script for any platform. Front end, back end, connecting systems, trying new things: I love it all."
     },
     philosophy: {
-        label: "How I Work",
+        label: "How I Think About Tech",
         content: [
-            "I enjoy working across the stack. Years of agency and product experience have shown me that digital products are most successful when engineering and interface design collaborate from day one. Looking at the big picture helps me spot bottlenecks early, write cleaner integrations, and make sure technical choices actually serve the people using the app.",
-            "Tools and frameworks shift over time, but solid engineering fundamentals don't. Whether a project calls for restructuring a database, mapping out UI flows in Figma, or automating internal workflows, I focus on cutting through ambiguity and leaving behind systems that are easy to live with.",
+            "I'm curious, and I love making do with what we have. Often the best fix uses the tools already in front of us. What matters is that it works for the person who needs it.",
+            "Years of agency and product work taught me that things turn out best when design and code work together from day one. Looking at the big picture helps me catch problems early and make choices that actually help the people using it.",
+            "Tools come and go, but the basics stick around. Whether I'm reorganizing a database, sketching screens in Figma, or automating a boring task, I want to make things clearer and leave them easy to live with.",
         ],
-        linkedinLabel: "Detailed Professional History",
+        linkedinLabel: "My Work History",
         linkedinHref: "https://www.linkedin.com/in/enielsen0001",
     },
     competencies: {
-        label: "What I Bring to the Table",
+        label: "What I'm Good At",
         defaults: [
             {
-                principle: "Interface Design & UX",
+                principle: "Front-End Development",
                 description:
-                    "Mapping user flows, building interactive prototypes in Figma, and designing clear information architectures that turn complex business logic into human-friendly interfaces.",
+                    "Building fast, reusable pieces with React, Next.js, and Vue, with care for how things look and feel.",
             },
             {
-                principle: "Front-End UI Architecture",
+                principle: "Design & User Experience",
                 description:
-                    "Building fast, component-driven code. Writing clean, semantic front-ends in React, Next.js, and Vue while keeping a close eye on performance and visual polish.",
+                    "Planning how people move through an app, building clickable mockups in Figma, and organizing complicated information so it makes sense.",
             },
             {
-                principle: "Full-Stack Systems & Integration",
+                principle: "Back-End & Connections",
                 description:
-                    "Wiring up reliable back-end services, designing clean APIs, and connecting headless platforms or third-party tools without accumulating technical debt.",
+                    "Setting up reliable services behind the scenes and connecting apps to content systems and other tools without making a mess.",
             },
             {
-                principle: "Technical Discovery & Strategy",
+                principle: "Sorting Out the Unknown",
                 description:
-                    "Taking vague product goals or messy legacy challenges and breaking them down into actionable technical requirements and early prototypes.",
+                    "Taking a fuzzy idea or a messy old system and turning it into clear next steps and an early version to try.",
             },
             {
-                principle: "System Stewardship & Longevity",
+                principle: "Building to Last",
                 description:
-                    "Building for the long haul. Leaving behind clean architecture, solid documentation, and organized codebases that any team can easily pick up and run with.",
+                    "Leaving behind tidy code and helpful notes so the next person can pick it up with confidence.",
             },
         ],
     },
     toolkit: {
-        label: "Technical & Design Toolset",
-        description: "A focused, practical set of tools I lean on to take projects from initial idea all the way to production.",
+        label: "My Toolbox",
+        description: "The tools I reach for to take an idea all the way to a finished product.",
         categories: [
             {
-                type: "Design & Strategy",
-                items: ["Figma", "Interface Design", "Wireframing", "User Flow Mapping", "Information Architecture"]
-            },
-            {
-                type: "Front-End & UI",
+                type: "Front-End",
                 items: ["React", "Next.js", "Vue", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "SCSS"]
             },
             {
-                type: "Back-End & Systems",
+                type: "Design & Planning",
+                items: ["Figma", "Interface Design", "Wireframing", "User Flow Mapping", "Information Architecture"]
+            },
+            {
+                type: "Back-End",
                 items: ["Laravel", "PHP", "Node.js", "REST & GraphQL APIs", "Technical Documentation"]
             },
             {
-                type: "Platforms & CMS",
-                items: ["Sanity.io", "Shopify & Liquid", "WordPress", "Custom Headless Architecture"]
+                type: "Platforms & Content Tools",
+                items: ["Google Workspace", "Add-ons & Plugins", "Scripts", "Sanity.io", "Shopify & Liquid", "WordPress", "Custom Headless Architecture"]
             }
         ]
     },
@@ -137,73 +139,85 @@ export const aboutContent = {
         title: "Working With Me",
         description:
             [
-                "Good engineering comes down to clear communication, honest technical discussions, and pragmatic choices. I enjoy environments where teams share information freely and work together to solve tough problems.",
-                "I bring a steady, organized approach to development. My day-to-day focuses on unblocking hurdles, documenting how things work, and writing code that holds up under real-world use."
+                "I believe good work comes from clear communication, honest conversations, and practical choices. I enjoy teams where people share what they know and solve problems together.",
+                "I'm steady and organized. I like getting people unstuck, writing down how things work, and building things that hold up in real life."
             ]
     },
     footer: {
-        title: "Let's build something useful together.",
+        title: "Let's build something useful.",
         description:
-            "Whether you're looking for a reliable developer for your team, need a hand on a complex application, or want help untangling a messy legacy migration, let's connect.",
+            "I'm available for work, whether that's joining a team, helping with a complex app, or untangling an old system. I'm also happy to just talk tech.",
         buttonText: "Connect on LinkedIn",
         buttonHref: "https://www.linkedin.com/in/enielsen0001",
     },
 };
 
+// New section for non-work projects and things you find interesting.
+// It needs its own page (for example /notes) before it will show up.
+export const notesContent = {
+    header: {
+        title: "Notes & Side Projects",
+        description:
+            "My corner for personal projects, experiments, and tech things I find interesting. Not everything here is polished or work related, and that's the fun of it.",
+    },
+    emptyState: "New things are on the way. Check back soon.",
+};
+
 export const contactContent = {
     header: {
-        title: "Get in Touch.",
+        title: "Say Hello.",
         subtitle:
-            "Whether you want to chat about potential opportunities, talk through a tricky software problem, or just connect professionally, my inbox is open.",
+            "Have a job opening, a tricky problem, or something cool to share? My inbox is open.",
     },
     main: {
         title: "Start a Conversation",
         description: [
-            "Feel free to drop me an email or connect over on LinkedIn. I'm always happy to talk with engineering teams, recruiters, or folks working on interesting side gigs and contract projects.",
+            "Send me an email or connect on LinkedIn. I'm available for work, including contract projects, and I always enjoy talking with people who like building things.",
         ],
     },
     channels: [
         {
-            label: "Direct Email",
+            label: "Email",
             value: "hello@erikanielsen.dev",
             href: "mailto:hello@erikanielsen.dev",
             type: "email",
-            description: "Reach out directly for project inquiries, opportunities, or just to say hello.",
+            description: "For work, project ideas, or just to say hi.",
         },
         {
             label: "LinkedIn",
-            value: "Connect professionally",
+            value: "Connect with me",
             href: "https://www.linkedin.com/in/enielsen0001",
             type: "linkedin",
-            description: "View my full background and professional history.",
+            description: "See my background and work history.",
         },
         {
             label: "GitHub",
-            value: "View source code",
+            value: "See my code",
             href: "https://github.com/enielsen0001",
             type: "github",
-            description: "Explore my repositories, personal builds, and code samples.",
+            description: "Browse my projects, experiments, and code samples.",
         },
     ],
     sidebar: {
         consultation: {
-            title: "What I Focus On",
-            text: "My daily work and technical strengths center around:",
+            title: "How I Can Help",
+            text: "Most of my work and strengths are in:",
             items: [
-                "Front-end UI architecture and design systems",
-                "Full-application integration and API wiring",
-                "Modernizing fragile legacy codebases cleanly",
-                "Building internal tools and automated workflows",
+                "Building user interfaces and design systems",
+                "Connecting the front and back of an app",
+                "Carefully updating old, fragile code",
+                "Making internal tools and automating repeat tasks",
+                "Writing add-ons, plugins, and scripts, especially for Google Workspace",
             ],
         },
         intake: {
             title: "Things I Love Talking About",
-            text: "Always down to swap ideas on:",
+            text: "Always happy to swap ideas on:",
             items: [
-                "Scaling modern front-end frameworks (React, Vue, Next.js)",
-                "Pragmatic strategies for tackling technical debt",
-                "Headless architecture and CMS integrations",
-                "Practical uses for AI and automation in daily development"
+                "Growing apps built with React, Vue, or Next.js",
+                "Practical ways to clean up messy code",
+                "Managing website content in flexible ways",
+                "Useful ways to use AI and automation in everyday development"
             ],
         },
     },
@@ -213,6 +227,8 @@ export const headerContent = {
     navigation: [
         { path: "/", label: "Home" },
         { path: "/work", label: "Work" },
+        // Remove the // below once your Notes page exists.
+        // { path: "/notes", label: "Notes" },
         { path: "/about", label: "About" },
         { path: "/contact", label: "Contact" },
     ],
@@ -220,9 +236,9 @@ export const headerContent = {
 
 export const footerContent = {
     cta: {
-        title: "Looking for a developer or want to talk shop?",
+        title: "Want to work together or talk tech?",
         description:
-            "I'm always glad to connect with engineering teams, hiring managers, and collaborators working on interesting technical challenges. Drop me a line anytime.",
+            "I'm available for work and always glad to meet people building interesting things. Drop me a line anytime.",
         buttonText: "Reach Out",
         buttonHref: "/contact",
     },
@@ -231,7 +247,7 @@ export const footerContent = {
     },
     bottom: {
         brandName: "Erika Nielsen",
-        tagline: "Cross-Stack Engineering & Product Experience Architecture.",
+        tagline: "Front-end developer who makes things work for people.",
     },
 };
 

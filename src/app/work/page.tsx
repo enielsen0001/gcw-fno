@@ -1,15 +1,22 @@
+import { Suspense } from "react";
 import { sanityFetch } from "@/sanity/lib/fetch";
-import { ALL_CASE_STUDIES_QUERY } from "@/sanity/lib/queries";
-import { WorkIndexClient } from "@/components/layout/WorkIndexClient"; // Updated component name
+import { ALL_CASE_STUDIES_QUERY, ALL_POSTS_QUERY } from "@/sanity/lib/queries";
+import { WorkIndexClient } from "@/components/layout/WorkIndexClient";
 import { Work } from "@/types/work";
-import { caseStudyIndexMetadata } from "@/constants/metadata"; // Tied into your updated Metadata
+import { Post } from "@/types/post";
+import { caseStudyIndexMetadata } from "@/constants/metadata";
 
 export const metadata = caseStudyIndexMetadata;
 
 export default async function WorkPage() {
-    const caseStudiesData: Work[] = await sanityFetch<Work[]>({
-        query: ALL_CASE_STUDIES_QUERY,
-    });
+    const [caseStudiesData, postsData]: [Work[], Post[]] = await Promise.all([
+        sanityFetch<Work[]>({ query: ALL_CASE_STUDIES_QUERY }),
+        sanityFetch<Post[]>({ query: ALL_POSTS_QUERY }),
+    ]);
 
-    return <WorkIndexClient initialData={caseStudiesData} />;
+    return (
+        <Suspense fallback={null}>
+            <WorkIndexClient works={caseStudiesData} posts={postsData} />
+        </Suspense>
+    );
 }

@@ -1,4 +1,4 @@
-import { defineArrayMember, defineField, defineType } from "sanity";
+import { defineField, defineType } from "sanity";
 
 export default defineType({
     name: "post",
@@ -16,22 +16,6 @@ export default defineType({
             title: "Slug",
             type: "slug",
             options: { source: "title", maxLength: 96 },
-            validation: (Rule) => Rule.required(),
-        }),
-        defineField({
-            name: "format",
-            title: "Format",
-            type: "string",
-            initialValue: "note",
-            options: {
-                list: [
-                    { title: "Essay / Deep Dive", value: "essay" },
-                    { title: "Process Note", value: "process" },
-                    { title: "Quick Note / TIL", value: "note" },
-                    { title: "Experiment", value: "experiment" },
-                ],
-                layout: "radio",
-            },
             validation: (Rule) => Rule.required(),
         }),
         defineField({
@@ -54,15 +38,10 @@ export default defineType({
             validation: (Rule) => Rule.max(220),
         }),
         defineField({
-            name: "topics",
-            title: "Topics",
+            name: "tags",
+            title: "Tags",
             type: "array",
-            of: [
-                defineArrayMember({
-                    type: "reference",
-                    to: [{ type: "topic" }],
-                }),
-            ],
+            of: [{ type: "string" }],
         }),
         defineField({
             name: "body",
@@ -76,9 +55,18 @@ export default defineType({
             to: [{ type: "work" }],
         }),
         defineField({
-            name: "linkedinUrl",
-            title: "LinkedIn URL",
-            type: "url",
+        name: "relatedLinks",
+        title: "Live URLs or Repository Proofs",
+        type: "array",
+        of: [
+            {
+                type: "object",
+                fields: [
+                    { name: "label", title: "Link Destination Label", type: "string" },
+                    { name: "url", title: "URL", type: "url" },
+                ],
+            },
+        ],
         }),
         defineField({
             name: "featured",
@@ -90,10 +78,9 @@ export default defineType({
     preview: {
         select: {
             title: "title",
-            format: "format",
             publishedAt: "publishedAt",
         },
-        prepare({ title, format, publishedAt }) {
+        prepare({ title, publishedAt }) {
             let dateLabel = "Draft";
 
             if (publishedAt) {
@@ -109,7 +96,7 @@ export default defineType({
 
             return {
                 title,
-                subtitle: `${(format || "note").toUpperCase()} · ${dateLabel}`,
+                subtitle: dateLabel,
             };
         },
     },

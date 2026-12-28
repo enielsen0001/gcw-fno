@@ -27,7 +27,7 @@ export function WritingIndexClient({ initialData }: { initialData: Post[] }) {
                                 className="group grid gap-3 md:grid-cols-[180px_1fr]"
                             >
                                 <div className="font-mono text-xs uppercase tracking-widest text-primary">
-                                    {post.format}
+                                    Post
                                     {post.publishedAt && (
                                         <span className="block mt-2 text-fg-60">
                                             {new Date(post.publishedAt).toLocaleDateString("en-US", {

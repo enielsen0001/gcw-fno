@@ -7,12 +7,9 @@ export const structure: StructureResolver = (S) =>
         .items([
             S.documentTypeListItem("work").title("Work"),
             S.listItem()
-                .title("Writing & Notes")
-                .child(S.documentTypeList("post").title("Writing & Notes")),
-            S.listItem()
-                .title("Topics")
-                .child(S.documentTypeList("topic").title("Topics")),
+                .title("Posts")
+                .child(S.documentTypeList("post").title("Posts")),
             ...S.documentTypeListItems().filter(
-                (item) => !["work", "post", "topic"].includes(item.getId() || ""),
+                (item) => !["work", "post"].includes(item.getId() || ""),
             ),
         ]);

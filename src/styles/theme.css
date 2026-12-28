@@ -3,7 +3,7 @@
 :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-display: 'Lora', sans-serif;
-    --font-mono: 'Source Code Pro', monospace;
+    --font-mono: 'Inter', monospace;
 
     --font-size: 16px;
     --background: #FBFBFA;
@@ -533,6 +533,26 @@
     transition: color 0.25s ease-out, background-position 0.65s ease-out;
 }
 
+.feed-entry::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #3BA0B3;
+    transition: width 300ms ease-out;
+}
+
+.feed-entry:hover::before,
+.feed-entry:focus-within::before {
+    width: 100%;
+}
+
+.dark .feed-entry::before {
+    background: var(--accent-gradient);
+}
+
 .dark .group:hover .text-accent-gradient-hover {
     color: transparent;
     background-position: 0% center;
@@ -551,5 +571,17 @@
     .dark .group:hover .text-accent-gradient-hover {
         color: CanvasText;
         background-image: none;
+    }
+
+    .feed-entry::before {
+        background: CanvasText;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .feed-entry::before,
+    .dark .text-accent-gradient-hover,
+    .arrow-gradient-hover {
+        transition: none;
     }
 }

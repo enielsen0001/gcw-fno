@@ -1,7 +1,7 @@
 import { ThemeProvider } from "@/context/ThemeContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Plus_Jakarta_Sans, Lora, Source_Code_Pro, Albert_Sans, Syne, IBM_Plex_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Lora, Source_Code_Pro, Albert_Sans, Syne, IBM_Plex_Mono, Inter, Atkinson_Hyperlegible } from "next/font/google";
 import "@/lib/main.js";
 import { baseMetadata } from "@/constants/metadata";
 
@@ -19,6 +19,14 @@ const lora = Lora({
     style: ['italic', 'normal'],
     variable: '--font-serif',
     display: 'swap',
+});
+
+const atkinsonHyperlegible = Atkinson_Hyperlegible({
+    subsets: ['latin'],
+    style: ['normal'],
+    variable: '--font-mono',
+    display: 'swap',
+    weight: "400"
 });
 
 const sourceCodePro = Source_Code_Pro({
@@ -40,6 +48,15 @@ export default function RootLayout({
         <html lang="en">
             <body className="bg-background text-foreground">
                 <ThemeProvider>
+                    <svg className="absolute h-0 w-0" aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="accent-arrow-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stopColor="#06ACE9" />
+                                <stop offset="50%" stopColor="#DE04AA" />
+                                <stop offset="100%" stopColor="#E4572E" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
                     <Header />
                     <main className="pt-12">{children}</main>
                     <Footer />

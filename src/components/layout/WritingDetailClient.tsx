@@ -18,13 +18,13 @@ export function WritingDetailClient({ post }: { post: Post }) {
             <div className="max-w-4xl mx-auto">
                 <PageHeader
                     title={post.title}
-                    eyebrow={`${post.format.toUpperCase()} · ${date}`}
+                    eyebrow={`Post · ${date}`}
                     description={post.excerpt}
                     backLink={{
-                        href: "/writing",
-                        label: "Back to Writing",
+                        href: "/work",
+                        label: "Back to Archive",
                     }}
-                    tags={post.topics?.map((topic) => topic.title)}
+                    tags={post.tags}
                 />
 
                 <main id="main-content" className="pb-24">

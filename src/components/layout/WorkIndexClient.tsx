@@ -1,85 +1,113 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Work } from "@/types/work";
+import { Post } from "@/types/post";
+import { adaptPostToFeedEntry, adaptWorkToFeedEntry, FeedEntry } from "@/types/feed";
 import { WorkListRow } from "../ui/WorkListRow";
 import { PageHeader } from "../ui/PageHeader";
-import { caseStudiesContent } from "@/constants/page-content";
 
-export function WorkIndexClient({
-    initialData,
-}: {
-    initialData: Work[];
-}) {
-    const [selectedTag, setSelectedTag] = useState<string | null>(null);
+interface WorkIndexClientProps {
+    initialData?: Work[];
+    works?: Work[];
+    posts?: Post[];
+    entries?: FeedEntry[];
+}
 
+const typeOptions: Array<{ value: "all" | FeedEntry["type"]; label: string }> = [
+    { value: "all", label: "All" },
+    { value: "post", label: "Post" },
+    { value: "work", label: "Case Study" },
+];
 
-    const allTags = useMemo(() => {
-        if (!initialData) return [];
-        return Array.from(
-            new Set(initialData.flatMap((study) => study.tags || [])),
-        ).sort((a, b) => a.localeCompare(b));
-    }, [initialData]);
+export function WorkIndexClient({ initialData = [], works = [], posts = [], entries }: WorkIndexClientProps) {
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    const selectedType = searchParams.get("type") || "all";
+    const selectedTags = searchParams.getAll("tag");
 
-    const filteredStudies = useMemo(() => {
-        return selectedTag
-            ? initialData.filter((study) => study.tags?.includes(selectedTag))
-            : initialData;
-    }, [selectedTag, initialData]);
+    const feedEntries = useMemo(() => {
+        if (entries) return entries;
+        const legacyWorks = works.length ? works : initialData;
+        return [
+            ...legacyWorks.map(adaptWorkToFeedEntry),
+            ...posts.map(adaptPostToFeedEntry),
+        ];
+    }, [entries, initialData, posts, works]);
 
-    const { header, filter } = caseStudiesContent;
+    const allTags = useMemo(
+        () => Array.from(new Set(feedEntries.flatMap((entry) => entry.tags))).sort((a, b) => a.localeCompare(b)),
+        [feedEntries],
+    );
+
+    const filteredEntries = useMemo(() => feedEntries.filter((entry) => {
+        const typeMatches = selectedType === "all" || entry.type === selectedType;
+        const tagsMatch = selectedTags.length === 0 || selectedTags.every((tag) => entry.tags.includes(tag));
+        return typeMatches && tagsMatch;
+    }), [feedEntries, selectedTags, selectedType]);
+
+    const updateParams = (type: string, tags: string[]) => {
+        const params = new URLSearchParams();
+        if (type !== "all") params.set("type", type);
+        tags.forEach((tag) => params.append("tag", tag));
+        router.replace(params.size ? `/work?${params.toString()}` : "/work", { scroll: false });
+    };
+
+    const toggleTag = (tag: string) => {
+        updateParams(
+            selectedType,
+            selectedTags.includes(tag) ? selectedTags.filter((selected) => selected !== tag) : [...selectedTags, tag],
+        );
+    };
 
     return (
         <main id="main-content" className="py-24 px-6 lg:px-12">
             <div className="max-w-7xl mx-auto">
-                <div className="mb-16 fade-up-reveal">
-                    <PageHeader
-                        title={header.title}
-                        description={header.description}
-                    />
+                <div className="mb-16">
+                    <PageHeader title="Work & Writing" description="Case studies and posts from my archive." />
                 </div>
 
-                {/* Filter Controls */}
-                <fieldset className="mb-12 pl-4 py-2 border-l-2 border-muted fade-up-reveal stagger-1 p-0 max-w-5xl">
-                    <legend className="sr-only">Filter projects by tag</legend>
-                    <div className="flex flex-wrap gap-1.5">
-                        <button
-                            onClick={() => setSelectedTag(null)}
-                            aria-pressed={selectedTag === null}
-                            className={`px-2.5 py-0.5 text-sm font-medium font-mono rounded-full border transition-all duration-200 ${selectedTag === null
-                                    ? "bg-primary/10 text-primary border-transparent hover:bg-primary/15"
-                                    : "bg-transparent border-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                                }`}
-                        >
-                            {filter.allLabel}
-                        </button>
+                <fieldset className="mb-12 border-l border-border pl-4">
+                    <legend className="sr-only">Filter archive</legend>
+                    <div className="flex flex-wrap gap-2" aria-label="Post type">
+                        {typeOptions.map((option) => (
+                            <button
+                                key={option.value}
+                                type="button"
+                                aria-pressed={selectedType === option.value}
+                                onClick={() => updateParams(option.value, selectedTags)}
+                                className={`px-2 py-1 font-mono text-sm uppercase hover:text-primary ${selectedType === option.value ? "text-foreground underline underline-offset-4" : "text-muted-foreground"}`}
+                            >
+                                {option.label}
+                            </button>
+                        ))}
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2" aria-label="Tags">
                         {allTags.map((tag) => (
                             <button
                                 key={tag}
-                                onClick={() => setSelectedTag(tag)}
-                                aria-pressed={selectedTag === tag}
-                                className={`px-2.5 py-0.5 text-sm font-medium font-mono rounded-full border transition-all duration-200 ${selectedTag === tag
-                                        ? "bg-primary/10 text-primary border-transparent hover:bg-primary/15"
-                                        : "bg-transparent border-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/50"
-                                    }`}
+                                type="button"
+                                aria-pressed={selectedTags.includes(tag)}
+                                onClick={() => toggleTag(tag)}
+                                className={`font-mono text-sm hover:text-primary ${selectedTags.includes(tag) ? "text-foreground underline underline-offset-4" : "text-muted-foreground"}`}
                             >
                                 {tag}
                             </button>
                         ))}
                     </div>
+                    {(selectedType !== "all" || selectedTags.length > 0) && (
+                        <button type="button" onClick={() => updateParams("all", [])} className="mt-4 font-mono text-xs text-muted-foreground underline">
+                            Reset filters
+                        </button>
+                    )}
                 </fieldset>
 
-                {/* Grid Deck */}
-                <section aria-labelledby="projects-heading" className="grid md:grid-cols-1">
-                    <h2 id="projects-heading" className="sr-only">Projects</h2>
-                    {filteredStudies.map((study, index) => (
-                        <WorkListRow
-                            key={study._id}
-                            work={study}
-                            index={index}
-                            selectedTag={selectedTag}
-                        />
+                <section aria-label="Archive">
+                    {filteredEntries.map((entry) => (
+                        <WorkListRow key={entry._id} work={entry} onTagClick={toggleTag} />
                     ))}
+                    {filteredEntries.length === 0 && <p className="text-muted-foreground">No entries match these filters.</p>}
                 </section>
             </div>
         </main>

@@ -1,102 +1,65 @@
 import Link from "next/link";
-import { ArrowRight, Circle } from "lucide-react"; // Imported Circle for the tag divider
+import { ArrowUpRight } from "lucide-react";
 import { Work } from "@/types/work";
+import { adaptWorkToFeedEntry, FeedEntry } from "@/types/feed";
 
 interface WorkListRowProps {
-    work: Work;
-    index: number;
+    work: Work | FeedEntry;
+    index?: number;
     selectedTag?: string | null;
+    onTagClick?: (tag: string) => void;
 }
 
-export function WorkListRow({ index, work, selectedTag }: WorkListRowProps) {
+const formatDate = (date?: string) => {
+    if (!date) return "";
+    const parsed = new Date(date);
+    if (Number.isNaN(parsed.getTime())) return date;
+    return parsed.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+};
+
+export function WorkListRow({ work, onTagClick }: WorkListRowProps) {
     if (!work) return null;
-
-    const { slug, title, cardDescription, tags } = work;
-    const staggerClass = `stagger-${Math.min(index + 1, 4)}`;
-
-    const renderDescription = typeof cardDescription === 'string' ? cardDescription : '';
-
-    // Normalize tags into plain string labels and deduplicate while preserving order
-    const labels: string[] = (tags || [])
-        .map((t: any) => (typeof t === 'object' && t !== null ? (t.label || t.value || '') : t))
-        .map((t) => String(t || '').trim())
-        .filter(Boolean);
-
-    const uniqueLabels = labels.filter((v, i, a) => a.indexOf(v) === i);
-
-    // Ensure selectedTag (if any) is visible in the displayed tags (max 3)
-    let displayedLabels = uniqueLabels.slice(0, 3);
-    if (selectedTag && labels.includes(selectedTag)) {
-        if (!displayedLabels.includes(selectedTag)) {
-            // Make room by removing the last item and putting selectedTag first
-            displayedLabels = [selectedTag, ...displayedLabels.slice(0, 2)];
-        }
-    }
-    const remainingCount = Math.max(0, uniqueLabels.length - displayedLabels.length);
+    const entry: FeedEntry = "type" in work ? work : adaptWorkToFeedEntry(work);
 
     return (
-        <article className={`
-    group relative flex items-center justify-between py-8 border-b-2 border-border/50
-    fade-up-reveal ${staggerClass} transition-all duration-300
-    hover:border-primary/40 px-2
-`}>
-            <div className="flex items-start md:items-center flex-col md:flex-row gap-4 w-full">
-
-                {/* Left Frame: Title, Short Description, & Micro Context */}
-                <div className="flex flex-col gap-1 flex-grow pr-4">
-
-                    {/* Tags Container */}
-                    <div className="flex flex-wrap items-center gap-3 text-sm font-mono tracking-wide mb-2">
-                        {displayedLabels.map((tagLabel: string, i: number) => (
-                            <span key={tagLabel} className="flex items-center gap-3">
-                                {i > 0 && (
-                                    <span className="text-muted-foreground/30 font-normal" aria-hidden="true">/</span>
-                                )}
-
-                                <span className="font-medium uppercase tracking-wide text-muted-foreground group-hover:text-foreground transition-colors duration-200">
-                                    {tagLabel}
-                                </span>
-                            </span>
-                        ))}
-
-                        {remainingCount > 0 && (
-                            <span className="flex items-center gap-3">
-                                <span className="text-muted-foreground/30 font-normal" aria-hidden="true">/</span>
-                                <span
-                                    className="font-mono text-xs uppercase tracking-wider text-muted-foreground/70 bg-muted/60 px-1.5 py-0.5 rounded border border-border/40"
-                                    title={labels.slice(displayedLabels.length).join(', ')}
-                                >
-                                    +{remainingCount}
-                                </span>
-                            </span>
-                        )}
-                    </div>
-
-                    <h3 className="text-3xl font-medium text-foreground group-hover:text-primary transition-colors duration-300 m-0 mb-2 tracking-tight text-accent-gradient-hover">
-                        {/* The stretched link overlay */}
+        <article className="feed-entry group relative border-t border-border/70 py-8">
+            <div className="grid gap-3 md:grid-cols-[160px_1fr_auto]">
+                <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                    <div>{entry.typeLabel}</div>
+                    {entry.date && <time className="block mt-2 normal-case tracking-normal" dateTime={entry.date}>{formatDate(entry.date)}</time>}
+                </div>
+                <div className="min-w-0">
+                    <h3 className="m-0 text-2xl font-semibold tracking-tight text-accent-gradient-hover">
                         <Link
-                            href={`/work/${slug}`}
-                            className="focus:outline-none focus-visible:underline after:absolute after:inset-0 after:content-[''] after:z-10"
+                            href={entry.href}
+                            className="focus:outline-none after:absolute after:inset-0 after:content-[''] after:z-10"
                         >
-                            {title}
+                            {entry.title}
                         </Link>
                     </h3>
-
-                    {/* Short Description */}
-                    {renderDescription && (
-                        <p className="text-muted-foreground group-hover:text-foreground m-0 max-w-3xl transition-colors duration-300">
-                            {renderDescription}
-                        </p>
+                    {entry.description && <p className="mt-3 mb-0 max-w-3xl text-foreground/80">{entry.description}</p>}
+                    {entry.tags.length > 0 && (
+                        <div className="relative z-20 mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+                            {entry.tags.map((tag, index) => (
+                                <span key={tag} className="inline-flex items-center gap-3">
+                                    {index > 0 && <span aria-hidden="true">/</span>}
+                                    {onTagClick ? (
+                                        <button type="button" onClick={() => onTagClick(tag)} className="hover:text-foreground">
+                                            {tag}
+                                        </button>
+                                    ) : (
+                                        <span>{tag}</span>
+                                    )}
+                                </span>
+                            ))}
+                        </div>
                     )}
                 </div>
-
+                <ArrowUpRight
+                    className="w-5 h-5 text-muted-foreground arrow-gradient-hover transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                    aria-hidden="true"
+                />
             </div>
-
-            {/* Icon Indicator */}
-            <ArrowRight
-                className="w-6 h-6 ms-4 text-zinc-400 flex-shrink-0 group-hover:text-primary transition-all duration-300 transform group-hover:translate-x-1"
-                aria-hidden="true"
-            />
         </article>
     );
 }
