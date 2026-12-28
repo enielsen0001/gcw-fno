@@ -6,11 +6,11 @@ const SITE_URL = "https://erikanielsen.dev";
 
 export const baseMetadata = {
     title: {
-        default: "Erika Nielsen | Full-Stack & Web Application Engineer",
+        default: "Erika Nielsen | Front-End Developer",
         template: "%s | Erika Nielsen",
     },
     description:
-        "Full-stack web application engineering, clean UI architecture, systems integration, and legacy codebase modernization.",
+        "Front-end developer who loves making things work for people. Projects, experiments, and tech I'm curious about.",
     icons: {
         icon: [
             { url: "/favicon.ico", sizes: "any" },
@@ -32,7 +32,7 @@ export const baseMetadata = {
                 url: "https://erikanielsen.dev/images/og-img-v3.png",
                 width: 1200,
                 height: 630,
-                alt: "Erika Nielsen. Full-Stack & Web Application Engineer. erikanielsen.dev",
+                alt: "Erika Nielsen. Front-End Developer. erikanielsen.dev",
             },
         ],
     },
@@ -40,19 +40,19 @@ export const baseMetadata = {
 
 export const homeMetadata = {
     ...baseMetadata,
-    title: "Erika Nielsen | Full-Stack & Web Application Engineer",
+    title: "Erika Nielsen | Front-End Developer",
 };
 
 export const aboutMetadata = {
     title: "About",
     description:
-        "Full-stack engineer focused on clean UI architecture, system integrations, internal workflows, and maintainable web applications.",
+        "A curious front-end developer with some back-end chops, and a love for scripts, add-ons, and trying new things.",
 };
 
 export const caseStudyIndexMetadata = {
     title: "Work",
     description:
-        "A collection of engineering projects featuring full-stack application modernizations, design systems, and workflow automations built for performance and maintainability.",
+        "Things I've built and the problems behind them, from cleaning up old code to making new tools.",
 };
 
 export async function caseStudyMetadata({
@@ -68,12 +68,12 @@ export async function caseStudyMetadata({
 
     return {
         title: `${study?.title} Project`,
-        description: `Technical case study: Architectural decisions, application engineering, and system integrations for ${study?.title}.`,
+        description: `The problem, the choices, and the build behind ${study?.title}.`,
     };
 }
 
 export const contactMetadata = {
     title: "Contact",
     description:
-        "Get in touch regarding web application engineering, UI architecture, or general technical discussions.",
+        "Say hello, share an idea, or talk tech.",
 };
