@@ -5,7 +5,6 @@
     --font-display: 'Lora', sans-serif;
     --font-mono: 'Source Code Pro', monospace;
 
-
     --font-size: 16px;
     --background: #FBFBFA;
     /* Warm Alabaster */
@@ -19,39 +18,41 @@
     --popover: #FFFFFF;
     --popover-foreground: #292622;
 
-    /* Primary Actions - Clean Slate Blue-Teal accent for Light Mode */
-    --primary: #2A5C66;
-    --ring: #2A5C66;
-    --primary-foreground: #FFFFFF;
+    /* Monochrome-first actions; teal stays subtle & bright for accents/rings */
+    --primary: #1F1D1A;
+    --ring: #3BA0B3;
+    --primary-foreground: #FBFBFA;
 
-    /* Secondary & Muted Structural Layers - Soft, warm grays */
+    /* Secondary & Muted Structural Layers */
     --secondary: #E6E4E0;
     --secondary-foreground: #1F1D1A;
     --muted: #F3F1ED;
     --muted-foreground: #76716B;
-    --accent: #1F1D1A;
-    --accent-foreground: #FBFBFA;
+    --accent: #3BA0B3;
+    /* Subtle luminous teal (non-text accent) */
+    --accent-secondary: #3BA0B3;
+    --accent-foreground: #1F1D1A;
     --destructive: #A82E2E;
-    --destructive-foreground: #ffffff;
+    --destructive-foreground: #FFFFFF;
     --input: transparent;
     --input-background: #FFFFFF;
     --switch-background: #C2BFB9;
     --radius: 0.375rem;
 
     /* Component Mappings */
-    --chart-1: #2A5C66;
+    --chart-1: #3BA0B3;
     --chart-2: #1F1D1A;
-    --chart-3: #79746E;
+    --chart-3: #76716B;
     --chart-4: #C2BFB9;
     --chart-5: #E6E4E0;
 
     --sidebar: #FFFFFF;
     --sidebar-foreground: #292622;
-    --sidebar-primary: #2A5C66;
-    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-primary: #1F1D1A;
+    --sidebar-primary-foreground: #FBFBFA;
     --sidebar-accent: #F3F1ED;
-    --sidebar-accent-foreground: #2A5C66;
-    --sidebar-ring: #2A5C66;
+    --sidebar-accent-foreground: #1F1D1A;
+    --sidebar-ring: #3BA0B3;
 
     --font-weight-light: 300;
     --font-weight-medium: 500;
@@ -60,93 +61,93 @@
     --btn-hero-bg: #1F1D1A;
     --btn-hero-text: #FBFBFA;
     --btn-hero-border: #1F1D1A;
-    --btn-hero-hover: #2A5C66;
+    --btn-hero-hover: #2F2C27;
 
     --text-foreground-80: #36322D;
     --text-foreground-70: #544F49;
     --text-foreground-20: #E6E4E0;
 
-    /* Baseline Shading Steps */
-    --primary-80: #3b6d78;
-    --primary-70: #4c7f8a;
-    --primary-60: #5e919d;
-    --primary-50: #71a4af;
-    --primary-40: #85b7c2;
-    --primary-30: #9bcad6;
-    --primary-20: #b3dee9;
+    /* Subtle Bright Teal Shading Steps (borders, tints, hairlines) */
+    --primary-80: #3BA0B3;
+    --primary-70: #4FB0C2;
+    --primary-60: #66BFCF;
+    --primary-50: #80CDD9;
+    --primary-40: #9CD9E3;
+    --primary-30: #BBE6EC;
+    --primary-20: #DAF2F5;
+
+    --accent-gradient: linear-gradient(90deg, #3BA0B3 0%, #66BFCF 100%);
+    --selection-bg: rgba(59, 160, 179, 0.22);
+    --selection-fg: #1F1D1A;
+    --dot-color: rgba(31, 29, 26, 0.08);
 }
 
 .dark {
-    /* Brightened, High-Contrast Dark Mode */
-    --background: #0B0F17;
-    /* Deep, clean onyx-blue instead of muddy brown */
-    --foreground: #F8FAFC;
-    /* Crisp, bright slate white for maximum legibility */
-    --card: #141A26;
-    /* Clean, defined card layer */
-    --card-foreground: #E2E8F0;
-    --popover: #141A26;
-    --popover-foreground: #E2E8F0;
+    /* OG-inspired pitch dark with neon cyan + magenta + flame personality */
+    --background: #111111;
+    --foreground: #FFFFFF;
+    --card: #17171A;
+    --card-foreground: #EEEEEE;
+    --popover: #17171A;
+    --popover-foreground: #EEEEEE;
 
-    /* Primary Accent - Illuminating the Slate Blue-Teal for dark mode compatibility */
-    --primary: #468B99;
-    --ring: #468B99;
-    --primary-foreground: #0B0F17;
+    --primary: #06ACE9;
+    --ring: #DE04AA;
+    --primary-foreground: #111111;
 
-    --secondary: #1E293B;
-    /* Sharp, distinct steel borders */
+    --secondary: #222227;
     --secondary-foreground: #F8FAFC;
-    --muted: #1E293B;
-    --muted-foreground: #94A3B8;
-    --accent: #2A5C66;
-    /* Anchor accent directly in the system */
-    --accent-foreground: #F8FAFC;
-    --destructive: #EF4444;
-    --destructive-foreground: #ffffff;
-    --border: #1E293B;
-    --input: #141A26;
+    --muted: #1D1D22;
+    --muted-foreground: #A3A3B2;
+    --accent: #DE04AA;
+    --accent-secondary: #E4572E;
+    --accent-foreground: #FFFFFF;
+    --destructive: #F22B29;
+    --destructive-foreground: #FFFFFF;
+    --border: #2B2B33;
+    --input: #17171A;
+    --switch-background: #3B3B46;
 
-    --chart-1: #468B99;
-    --chart-2: #2A5C66;
-    --chart-3: #94A3B8;
-    --chart-4: #475569;
-    --chart-5: #1E293B;
+    --chart-1: #06ACE9;
+    --chart-2: #DE04AA;
+    --chart-3: #E4572E;
+    --chart-4: #90EE90;
+    --chart-5: #2B2B33;
 
-    --sidebar: #0F141F;
-    --sidebar-foreground: #E2E8F0;
-    --sidebar-primary: #468B99;
-    --sidebar-primary-foreground: #0B0F17;
-    --sidebar-accent: #1E293B;
-    --sidebar-accent-foreground: #F8FAFC;
-    --sidebar-border: #1E293B;
-    --sidebar-ring: #468B99;
+    --sidebar: #141417;
+    --sidebar-foreground: #EEEEEE;
+    --sidebar-primary: #06ACE9;
+    --sidebar-primary-foreground: #111111;
+    --sidebar-accent: #222227;
+    --sidebar-accent-foreground: #06ACE9;
+    --sidebar-border: #2B2B33;
+    --sidebar-ring: #06ACE9;
 
-    --btn-hero-bg: #F8FAFC;
-    --btn-hero-text: #0B0F17;
-    --btn-hero-border: #F8FAFC;
-    --btn-hero-hover: #468B99;
+    --btn-hero-bg: #FFFFFF;
+    --btn-hero-text: #111111;
+    --btn-hero-border: #FFFFFF;
+    --btn-hero-hover: #06ACE9;
 
-    /* Reduce contrast of hero CTA in dark mode: use a soft light-gray */
-    --btn-hero-bg: #E6E9EE;
-    --btn-hero-border: #E6E9EE;
-
-    /* Highly legible text scale tracking */
-    --text-foreground-80: #E2E8F0;
+    --text-foreground-80: #F1F5F9;
     --text-foreground-70: #CBD5E1;
     --text-foreground-60: #94A3B8;
     --text-foreground-50: #64748B;
     --text-foreground-40: #475569;
     --text-foreground-30: #334155;
-    --text-foreground-20: #1E293B;
+    --text-foreground-20: #222227;
 
-    /* Shading Steps */
-    --primary-80: #5598a5;
-    --primary-70: #65a5b2;
-    --primary-60: #75b3bf;
-    --primary-50: #86c1cc;
-    --primary-40: #98cfd9;
-    --primary-30: #aaddf6;
-    --primary-20: #bdedf4;
+    --primary-80: #1BB6EE;
+    --primary-70: #3AC1F2;
+    --primary-60: #5CCCF5;
+    --primary-50: #7FD7F8;
+    --primary-40: #A3E2FA;
+    --primary-30: #C6EEFC;
+    --primary-20: #E4F8FE;
+
+    --accent-gradient: linear-gradient(90deg, #06ACE9 0%, #DE04AA 65%, #E4572E 100%);
+    --selection-bg: #DE04AA;
+    --selection-fg: #FFFFFF;
+    --dot-color: rgba(6, 172, 233, 0.14);
 }
 
 @theme inline {
@@ -188,6 +189,26 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+}
+
+::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+}
+
+.accent-rule {
+    height: 2px;
+    background: var(--accent-gradient);
+}
+
+.notebook-dots {
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.dark .neon-card-hover:hover {
+    border-color: #06ACE9;
+    box-shadow: 0 0 0 1px rgba(6, 172, 233, 0.35), 0 12px 30px -12px rgba(222, 4, 170, 0.35);
 }
 
 @layer base {
@@ -450,7 +471,7 @@
     left: 50%;
     width: 0;
     height: 2px;
-    background-color: #4a7c7e;
+    background-color: var(--primary);
     transition:
         width 0.3s ease-out,
         left 0.3s ease-out;
@@ -459,4 +480,76 @@
 .hover-underline:hover::after {
     width: 100%;
     left: 0;
+}
+
+.text-accent-gradient {
+    color: inherit;
+}
+
+.dark .text-accent-gradient {
+    background-image: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@media (forced-colors: active) {
+    .dark .text-accent-gradient {
+        background-image: none;
+        color: CanvasText;
+    }
+}
+
+/* Animated gradient text — Dark mode only */
+.dark .text-accent-gradient-animated {
+    background-image: linear-gradient(90deg,
+            #06ACE9 0%,
+            #DE04AA 33%,
+            #E4572E 66%,
+            #06ACE9 100%);
+    background-size: 200% auto;
+    background-position: 0% center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: background-position 0.6s ease-out;
+}
+
+.dark .group:hover .text-accent-gradient-animated {
+    background-position: 100% center;
+}
+
+.dark .text-accent-gradient-hover {
+    color: var(--foreground);
+    background-image: linear-gradient(90deg,
+            #06ACE9 0%,
+            #DE04AA 33%,
+            #E4572E 66%,
+            #06ACE9 100%);
+    background-size: 200% auto;
+    background-position: 100% center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    transition: color 0.25s ease-out, background-position 0.65s ease-out;
+}
+
+.dark .group:hover .text-accent-gradient-hover {
+    color: transparent;
+    background-position: 0% center;
+}
+
+/* Optional: arrow shifts into the gradient on card hover too */
+.dark .arrow-gradient-hover {
+    transition: stroke 0.25s ease-out, transform 0.3s ease-out;
+}
+
+.dark .group:hover .arrow-gradient-hover {
+    stroke: url(#accent-arrow-gradient);
+}
+
+@media (forced-colors: active) {
+    .dark .group:hover .text-accent-gradient-hover {
+        color: CanvasText;
+        background-image: none;
+    }
 }

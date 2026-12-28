@@ -1,6 +1,24 @@
 import { PortableText, PortableTextComponents } from "@portabletext/react";
 
 const components: PortableTextComponents = {
+    types: {
+        callout: ({ value }) => {
+            const toneStyles: Record<string, string> = {
+                note: "border-primary/30 bg-primary/5",
+                tip: "border-emerald-500/30 bg-emerald-500/5",
+                warning: "border-amber-500/30 bg-amber-500/5",
+            };
+            const tone = typeof value.tone === "string" ? value.tone : "note";
+
+            return (
+                <aside
+                    className={`mb-4 border-l-2 px-5 py-4 text-fg-80 ${toneStyles[tone] || toneStyles.note}`}
+                >
+                    {typeof value.text === "string" ? value.text : null}
+                </aside>
+            );
+        },
+    },
     block: {
         // Formats standard paragraph blocks to match your site's typography layout
         normal: ({ children }) => (

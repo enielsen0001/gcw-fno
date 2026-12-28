@@ -9,13 +9,13 @@ export function Footer() {
     const socialChannels = [
         {
             name: "GitHub",
-            href: "https://github.com/enielsen0001", // Replace with your profile link
-            icon: <GithubIcon className="w-5 h-5 text-zinc-700 dark:text-zinc-300 transition-all duration-300 transform group-hover:text-primary group-hover:-translate-y-0.5" />
+            href: "https://github.com/enielsen0001",
+            icon: <GithubIcon className="w-5 h-5 text-zinc-700 dark:text-zinc-300 transition-all duration-300 transform group-hover:text-primary dark:group-hover:text-accent" />
         },
         {
             name: "LinkedIn",
-            href: "https://www.linkedin.com/in/enielsen0001", // Replace with your profile link
-            icon: <LinkedinIcon className="w-5 h-5 text-zinc-700 dark:text-zinc-300 transition-all duration-300 transform group-hover:text-primary group-hover:-translate-y-0.5" />
+            href: "https://www.linkedin.com/in/enielsen0001",
+            icon: <LinkedinIcon className="w-5 h-5 text-zinc-700 dark:text-zinc-300 transition-all duration-300 transform group-hover:text-primary dark:group-hover:text-accent" />
         }
     ];
 
@@ -55,7 +55,7 @@ export function Footer() {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label={`Visit our ${channel.name} profile`}
-                                className="group p-2.5 rounded-md border border-border/50 bg-card/40 hover:border-primary/40 hover:bg-card transition-all duration-300 shadow-[0_2px_8px_-3px_rgba(0,0,0,0.05)]"
+                                className="group p-2.5 rounded-md border border-border/50 bg-card/40 hover:border-primary/40 dark:hover:border-accent/40"
                             >
                                 <span aria-hidden="true">
                                     {channel.icon}

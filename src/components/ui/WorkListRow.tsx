@@ -72,7 +72,7 @@ export function WorkListRow({ index, work, selectedTag }: WorkListRowProps) {
                         )}
                     </div>
 
-                    <h3 className="text-3xl font-medium text-foreground group-hover:text-primary transition-colors duration-300 m-0 mb-2 tracking-tight">
+                    <h3 className="text-3xl font-medium text-foreground group-hover:text-primary transition-colors duration-300 m-0 mb-2 tracking-tight text-accent-gradient-hover">
                         {/* The stretched link overlay */}
                         <Link
                             href={`/work/${slug}`}
