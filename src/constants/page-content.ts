@@ -136,17 +136,17 @@ export const aboutContent = {
         ]
     },
     identity: {
-        title: "Working With Me",
+        title: "How I Like to Build",
         description:
             [
-                "I believe good work comes from clear communication, honest conversations, and practical choices. I enjoy teams where people share what they know and solve problems together.",
+                "I believe good work comes from clear communication, honest conversations, and practical choices. I like it when people share what they know and solve problems together.",
                 "I'm steady and organized. I like getting people unstuck, writing down how things work, and building things that hold up in real life."
             ]
     },
     footer: {
-        title: "Let's build something useful.",
+        title: "Let's talk tech.",
         description:
-            "I'm available for work, whether that's joining a team, helping with a complex app, or untangling an old system. I'm also happy to just talk tech.",
+            "Whether it's a tricky problem, a neat tool, or an idea you're chewing on, I'm happy to hear about it.",
         buttonText: "Connect on LinkedIn",
         buttonHref: "https://www.linkedin.com/in/enielsen0001",
     },
@@ -167,12 +167,12 @@ export const contactContent = {
     header: {
         title: "Say Hello.",
         subtitle:
-            "Have a job opening, a tricky problem, or something cool to share? My inbox is open.",
+            "Have an idea, a tricky problem, or something cool to share? My inbox is open.",
     },
     main: {
         title: "Start a Conversation",
         description: [
-            "Send me an email or connect on LinkedIn. I'm available for work, including contract projects, and I always enjoy talking with people who like building things.",
+            "Send me an email or connect on LinkedIn. I always enjoy talking with people who like building things.",
         ],
     },
     channels: [
@@ -181,7 +181,7 @@ export const contactContent = {
             value: "hello@erikanielsen.dev",
             href: "mailto:hello@erikanielsen.dev",
             type: "email",
-            description: "For work, project ideas, or just to say hi.",
+            description: "For questions, ideas, or just to say hi.",
         },
         {
             label: "LinkedIn",
@@ -200,8 +200,8 @@ export const contactContent = {
     ],
     sidebar: {
         consultation: {
-            title: "How I Can Help",
-            text: "Most of my work and strengths are in:",
+            title: "What I Like to Build",
+            text: "The kinds of things I enjoy:",
             items: [
                 "Building user interfaces and design systems",
                 "Connecting the front and back of an app",
@@ -236,9 +236,9 @@ export const headerContent = {
 
 export const footerContent = {
     cta: {
-        title: "Want to work together or talk tech?",
+        title: "Want to talk tech?",
         description:
-            "I'm available for work and always glad to meet people building interesting things. Drop me a line anytime.",
+            "I'm always glad to meet people building interesting things. Drop me a line anytime.",
         buttonText: "Reach Out",
         buttonHref: "/contact",
     },
