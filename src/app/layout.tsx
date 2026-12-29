@@ -50,7 +50,7 @@ export default function RootLayout({
                 <ThemeProvider>
                     <svg className="absolute h-0 w-0" aria-hidden="true" focusable="false">
                         <defs>
-                            <linearGradient id="accent-arrow-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <linearGradient id="accent-arrow-gradient" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="24" y2="0">
                                 <stop offset="0%" stopColor="#06ACE9" />
                                 <stop offset="50%" stopColor="#DE04AA" />
                                 <stop offset="100%" stopColor="#E4572E" />

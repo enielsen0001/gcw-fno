@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Work } from "@/types/work";
 import { adaptWorkToFeedEntry, FeedEntry } from "@/types/feed";
 
@@ -24,11 +24,11 @@ export function WorkCard({ work }: WorkCardProps) {
         <article className="feed-entry group relative border-t border-border/70 py-8">
             <div className="flex items-start justify-between gap-6">
                 <div className="min-w-0">
-                    <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground m-0">
+                    <p className="font-mono text-sm uppercase tracking-widest text-muted-foreground m-0">
                         {entry.typeLabel}
                     </p>
                     {entry.date && (
-                        <time className="block mt-2 font-mono text-xs text-muted-foreground" dateTime={entry.date}>
+                        <time className="block mt-2 font-mono text-sm text-muted-foreground" dateTime={entry.date}>
                             {formatDate(entry.date)}
                         </time>
                     )}
@@ -44,13 +44,13 @@ export function WorkCard({ work }: WorkCardProps) {
                         <p className="mt-3 mb-0 max-w-3xl text-foreground/80">{entry.description}</p>
                     )}
                     {entry.tags.length > 0 && (
-                        <p className="font-mono text-xs text-muted-foreground mt-4 mb-0 relative z-20">
+                        <p className="font-mono text-sm text-muted-foreground mt-4 mb-0 relative z-20">
                             {entry.tags.join(" / ")}
                         </p>
                     )}
                 </div>
-                <ArrowUpRight
-                    className="w-5 h-5 shrink-0 text-muted-foreground arrow-gradient-hover transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                <ArrowRight
+                    className="w-5 h-5 shrink-0 text-muted-foreground arrow-gradient-hover relative transition-transform duration-300 group-hover:translate-x-1 "
                     aria-hidden="true"
                 />
             </div>

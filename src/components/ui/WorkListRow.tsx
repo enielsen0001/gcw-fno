@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Work } from "@/types/work";
 import { adaptWorkToFeedEntry, FeedEntry } from "@/types/feed";
 
@@ -24,7 +24,7 @@ export function WorkListRow({ work, onTagClick }: WorkListRowProps) {
     return (
         <article className="feed-entry group relative border-t border-border/70 py-8">
             <div className="grid gap-3 md:grid-cols-[160px_1fr_auto]">
-                <div className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                <div className="font-mono text-sm uppercase tracking-widest text-muted-foreground">
                     <div>{entry.typeLabel}</div>
                     {entry.date && <time className="block mt-2 normal-case tracking-normal" dateTime={entry.date}>{formatDate(entry.date)}</time>}
                 </div>
@@ -39,7 +39,7 @@ export function WorkListRow({ work, onTagClick }: WorkListRowProps) {
                     </h3>
                     {entry.description && <p className="mt-3 mb-0 max-w-3xl text-foreground/80">{entry.description}</p>}
                     {entry.tags.length > 0 && (
-                        <div className="relative z-20 mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-muted-foreground">
+                        <div className="relative z-20 mt-4 flex flex-wrap gap-x-3 gap-y-1 font-mono text-sm text-muted-foreground">
                             {entry.tags.map((tag, index) => (
                                 <span key={tag} className="inline-flex items-center gap-3">
                                     {index > 0 && <span aria-hidden="true">/</span>}
@@ -55,7 +55,7 @@ export function WorkListRow({ work, onTagClick }: WorkListRowProps) {
                         </div>
                     )}
                 </div>
-                <ArrowUpRight
+                <ArrowRight
                     className="w-5 h-5 text-muted-foreground arrow-gradient-hover transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                     aria-hidden="true"
                 />

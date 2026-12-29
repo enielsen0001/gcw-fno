@@ -20,7 +20,7 @@ function HeroAsymmetricSplit() {
     return (
         <section className="border-b border-border relative w-full min-h-[70svh] flex items-center overflow-hidden bg-background text-foreground transition-colors duration-300">
             {/* Background graphic: faint on small screens, full strength on large ones */}
-            <div className="absolute inset-0">
+            <div className="absolute inset-0 hero-image">
                 <Image
                     src={heroImage}
                     alt=""
@@ -28,7 +28,7 @@ function HeroAsymmetricSplit() {
                     priority
                     sizes="100vw"
                     fetchPriority="high"
-                    className="object-cover object-right opacity-10 dark:opacity-15 lg:opacity-100 lg:dark:opacity-40 transition-opacity duration-300"
+                    className="object-cover object-right opacity-10 lg:opacity-100 dark:invert dark:grayscale dark:contrast-[1.1] transition-opacity duration-300"
                 />
                 {/* Fades the graphic out behind the text */}
                 <div className="absolute inset-0 hidden lg:block bg-gradient-to-r from-background from-40% via-background/80 via-55% to-transparent to-75%" />
@@ -40,9 +40,9 @@ function HeroAsymmetricSplit() {
                     <div className="max-w-xl">
                         <h1 className="leading-[1.05]">
                             <span className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-foreground block">{hero.heading.ln1}</span>
-                            <span className="text-2xl sm:text-3xl lg:text-4xl font-serif italic font-normal text-fg-70 mt-3 block">
+                            {/* <span className="text-2xl sm:text-3xl lg:text-4xl font-serif italic font-normal text-fg-70 mt-3 block">
                                 {hero.heading.ln2}
-                            </span>
+                            </span> */}
                         </h1>
 
                         <p className="mt-6 text-fg-80 text-base sm:text-lg leading-relaxed">

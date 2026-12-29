@@ -97,7 +97,7 @@ export function WorkIndexClient({ initialData = [], works = [], posts = [], entr
                         ))}
                     </div>
                     {(selectedType !== "all" || selectedTags.length > 0) && (
-                        <button type="button" onClick={() => updateParams("all", [])} className="mt-4 font-mono text-xs text-muted-foreground underline">
+                        <button type="button" onClick={() => updateParams("all", [])} className="mt-4 font-mono text-sm text-muted-foreground underline">
                             Reset filters
                         </button>
                     )}

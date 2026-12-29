@@ -4,7 +4,7 @@ import { Work, RelevantLink } from "@/types/work";
 import { FooterCTA } from "../ui/FooterCTA";
 import { PageHeader } from "../ui/PageHeader";
 import { caseStudyDetailsContent } from "@/constants/page-content";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { CustomPortableText } from "../ui/CustomPortableText";
 
 export function WorkDetailClient({ study }: { study: Work }) {
@@ -26,7 +26,7 @@ export function WorkDetailClient({ study }: { study: Work }) {
                 />
 
                 {/* 2. Horizontal Metadata Strip (Replaces the cramped aside column) */}
-                <section aria-labelledby="metadata-heading" className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8 my-12 border-y border-border/60 font-mono text-xs">
+                <section aria-labelledby="metadata-heading" className="grid grid-cols-2 md:grid-cols-4 gap-8 py-8 my-12 border-y border-border/60 font-mono text-sm">
                     <h2 id="metadata-heading" className="sr-only">Project metadata</h2>
                     {study.context?.role && (
                         <div className="space-y-2">
@@ -42,7 +42,7 @@ export function WorkDetailClient({ study }: { study: Work }) {
                                 <p className="m-0 font-light">{study.context.industry}</p>
                             )}
                             {study.context.timeline && (
-                                <p className="m-0 text-xs text-fg-60 italic">{study.context.timeline}</p>
+                                <p className="m-0 text-sm text-fg-60 italic">{study.context.timeline}</p>
                             )}
                         </div>
                     </div>
@@ -167,7 +167,7 @@ export function WorkDetailClient({ study }: { study: Work }) {
                                         <span className="underline underline-offset-4 decoration-border/80 group-hover:decoration-primary/40">
                                             {link.label}
                                         </span>
-                                        <ArrowUpRight className="w-3.5 h-3.5 text-fg-40 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" aria-hidden="true" />
+                                        <ArrowRight className="w-3.5 h-3.5 text-fg-40 group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" aria-hidden="true" />
                                     </a>
                                 ))}
                             </div>

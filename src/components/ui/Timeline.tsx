@@ -37,7 +37,7 @@ export default function Timeline({
                             key={item.id || index}
                             className="group relative pl-16 last:pb-0"
                         >
-                            <div className="absolute left-0 top-0 w-10 h-10 bg-background border border-border rounded-full flex items-center justify-center text-fg-50 text-xs font-mono transition-colors group-hover:border-primary group-hover:text-primary z-10">
+                            <div className="absolute left-0 top-0 w-10 h-10 bg-background border border-border rounded-full flex items-center justify-center text-fg-50 text-sm font-mono transition-colors group-hover:border-primary group-hover:text-primary z-10">
                                 {showNumbers ? (
                                     String(index + 1).padStart(2, "0")
                                 ) : (

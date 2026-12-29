@@ -33,7 +33,7 @@ export function Header() {
                                 <div className="flex items-center gap-2 font-bold tracking-tight text-fg-100">
                                     <span className="text-accent text-xl">//</span>
                                     <span className="text-lg">Erika Nielsen</span>
-                                    <span className="text-xs text-fg-50 font-mono font-normal">.dev</span>
+                                    <span className="text-sm text-fg-50 font-mono font-normal">.dev</span>
                                 </div>
                             </Link>
                         </div>

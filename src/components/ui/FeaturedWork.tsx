@@ -26,7 +26,7 @@ export function FeaturedWork({ relatedWorks }: FeaturedWorkProps) {
 
                     <Link
                         href="/work"
-                        className="group flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-bold text-fg-50 hover:text-primary transition-colors"
+                        className="group flex items-center gap-2 text-sm uppercase tracking-[0.2em] font-bold text-fg-50 hover:text-primary transition-colors"
                     >
                         View All Work
                         <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -43,7 +43,7 @@ export function FeaturedWork({ relatedWorks }: FeaturedWorkProps) {
                             <div className="space-y-6 relative z-10">
                                 <div className="flex justify-between items-start">
                                     {work.featuredMetric && (
-                                        <span className="text-primary font-mono text-xs uppercase tracking-wider">
+                                        <span className="text-primary font-mono text-sm uppercase tracking-wider">
                                             {work.featuredMetric}
                                         </span>
                                     )}

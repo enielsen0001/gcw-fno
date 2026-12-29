@@ -26,7 +26,7 @@ export function WritingIndexClient({ initialData }: { initialData: Post[] }) {
                                 href={`/writing/${post.slug}`}
                                 className="group grid gap-3 md:grid-cols-[180px_1fr]"
                             >
-                                <div className="font-mono text-xs uppercase tracking-widest text-primary">
+                                <div className="font-mono text-sm uppercase tracking-widest text-primary">
                                     Post
                                     {post.publishedAt && (
                                         <span className="block mt-2 text-fg-60">
